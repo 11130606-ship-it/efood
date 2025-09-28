@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="MyData-Web.config Connection String" description="MyData 應用程式在 web.config 中用來存取資料庫的連接字串。" defaultValue="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\佳芸\Desktop\web\PetShop\PetShop\App_Data\Pet.mdf;Integrated Security=True" tags="SqlConnectionString">
+    <parameterEntry kind="XmlFile" scope="C:\\Users\\佳芸\\Desktop\\web\\PetShop\\PetShop\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='MyData']/@connectionString" />
+  </parameter>
+</parameters>

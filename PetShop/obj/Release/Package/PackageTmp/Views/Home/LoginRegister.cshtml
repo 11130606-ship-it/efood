@@ -1,0 +1,88 @@
+﻿@using PetShop.Models
+@model RegisterUser
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+@Scripts.Render("~/bundles/jqueryval")
+<script>
+    window.onload = function () {
+        let CurrentDate = new Date();
+        let CurrentTime = CurrentDate.getTime();
+        let SaveTime = localStorage.getItem('SaveTime');
+        if ((CurrentTime - SaveTime) > 10000) {
+            localStorage.removeItem('Choice');
+        }
+        let Choice = localStorage.getItem('Choice');
+        if ((Choice == null) || (Choice == "One")) {
+            GoOne();
+        } else {
+            GoTwo();
+        }
+    };
+    function GoTwo() {
+        $("#Two").show();
+        $("#One").hide();
+        localStorage.setItem('Choice', 'Two');
+        let CurrentDate = new Date();
+        let CurrentTime = CurrentDate.getTime();
+        localStorage.setItem('SaveTime', CurrentTime);
+    }
+    function GoOne() {
+        $("#One").show();
+        $("#Two").hide();
+        localStorage.setItem('Choice', 'One');
+        let CurrentDate = new Date();
+        let CurrentTime = CurrentDate.getTime();
+        localStorage.setItem('SaveTime', CurrentTime);
+    }
+</script>
+
+<div id="One" style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
+    <h2>登入區</h2>
+    <h3 style="color:red;">@TempData["Note"]</h3>
+
+    @using (Html.BeginForm("CheckIn", "Home"))
+    {
+        @Html.TextBox("UserName", null, new
+   {
+       placeholder = "信箱",
+       @class = "form-control",
+       style = "width:200px;margin-bottom: 10px;"
+   })
+        <br />
+
+        @Html.Password("Password", null, new
+   {
+       placeholder = "密碼",
+       @class = "form-control",
+       style = "width:200px;margin-bottom: 10px;"
+   })
+        <br />
+
+        <input type="submit" value="登入" class="btn btn-primary" />
+        <button class="btn btn-link" onclick="GoTwo(); return false;">還沒註冊?</button>
+    }
+</div>
+    <div id="Two" style="display: flex; flex-direction: column; justify-content: center; align-items: center; ">
+        <h2>註冊區</h2>
+        <h3 style="color:red;">@TempData["Note"]</h3>
+        @using (Html.BeginForm("Register", "Home"))
+        {
+            @Html.LabelFor(m => m.RegisterAccount)
+            @Html.TextBoxFor(m => m.RegisterAccount, new { @id = "A", @class = "P" })
+            @Html.ValidationMessageFor(m => m.RegisterAccount, null, new { @Class = "S" })
+            <br />
+            @Html.LabelFor(m => m.RegisterPassword)
+            @Html.TextBoxFor(m => m.RegisterPassword, new { @id = "B", @class = "P" })
+            @Html.ValidationMessageFor(m => m.RegisterPassword, null, new { @Class = "S" })
+            <br />
+            @Html.LabelFor(m => m.RegisterRealname)
+            @Html.TextBoxFor(m => m.RegisterRealname, new { @id = "C", @class = "P" })
+            @Html.ValidationMessageFor(m => m.RegisterRealname, null, new { @Class = "S    " })
+            <br />
+            @Html.LabelFor(m => m.RegisterPhone)
+            @Html.TextBoxFor(m => m.RegisterPhone, new { @id = "D", @class = "P" })
+            @Html.ValidationMessageFor(m => m.RegisterPhone, null, new { @Class = "S" })
+            <br />
+            <input type="submit" value="註冊" />
+        }
+        <button class="N" onclick="GoOne(); return false;">登入頁面</button>
+    </div>
